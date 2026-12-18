@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireReady – My account</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230a66c2%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EHR%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo" style="font-size:1.35rem">Hire<span>Ready</span></div>
+  <div class="row">
+    <span class="muted small" id="who"></span>
+    <button class="btn ghost sm" id="logout">Sign out</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidenav" id="nav">
+    <button data-view="dashboard" class="active">🏠 Dashboard</button>
+    <button data-view="profile">👤 Profile</button>
+    <button data-view="documents">📁 Documents</button>
+    <button data-view="test">📝 Qualifying test</button>
+    <button data-view="interviews">🎤 Interviews</button>
+    <button data-view="account">⚙️ Account</button>
+  </nav>
+
+  <main>
+    <!-- ================= DASHBOARD ================= -->
+    <section data-section="dashboard">
+      <div class="card">
+        <h1 id="hello">Welcome</h1>
+        <p class="muted">Your path to an interview-verified profile.</p>
+        <div class="steps" id="journey"></div>
+      </div>
+      <div class="grid-3" id="dash-cards"></div>
+      <div class="card" id="dash-next"></div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section data-section="profile" class="hidden">
+      <div class="card">
+        <div class="row spread">
+          <div>
+            <h2>Create your profile from your resume</h2>
+            <p class="muted small" style="margin:0">Upload a PDF, DOCX or TXT resume and we'll fill in your profile automatically. You can edit everything afterwards.</p>
+          </div>
+          <div class="row">
+            <button class="btn secondary sm hidden" id="resume-download">Download current</button>
+            <label class="btn" style="margin:0">Upload resume<input type="file" id="resume-file" accept=".pdf,.docx,.txt" hidden></label>
+          </div>
+        </div>
+        <p class="small muted" id="resume-name" style="margin:.5rem 0 0"></p>
+      </div>
+
+      <form class="card" id="profile-form" novalidate>
+        <h2>Profile details</h2>
+        <div id="profile-missing"></div>
+        <div class="grid-2">
+          <div class="field"><label for="p-name">Full name *</label><input id="p-name" type="text" maxlength="100"></div>
+          <div class="field"><label for="p-role">Role you want to be interviewed for *</label><select id="p-role"></select></div>
+          <div class="field"><label for="p-email">Email *</label><input id="p-email" type="email"></div>
+          <div class="field"><label for="p-phone">Phone</label><input id="p-phone" type="tel" placeholder="10-digit mobile"></div>
+          <div class="field"><label for="p-qual">Highest qualification *</label><input id="p-qual" type="text" list="qual-list" placeholder="e.g. B.Tech (Computer Science)"><datalist id="qual-list"></datalist></div>
+          <div class="field"><label for="p-github">GitHub link</label><input id="p-github" type="url" placeholder="https://github.com/username"></div>
+        </div>
+        <div class="field"><label>Skills * <span class="muted small">(press Enter after each)</span></label><div id="p-skills"></div></div>
+        <div class="field"><label>Courses / certifications</label><div id="p-courses"></div></div>
+
+        <div class="field">
+          <label>Experience *</label>
+          <div class="radio-row">
+            <label><input type="radio" name="exp-type" value="fresher"> Fresher (0 years)</label>
+            <label><input type="radio" name="exp-type" value="experienced"> Experienced</label>
+          </div>
+        </div>
+        <div id="exp-block" class="hidden">
+          <div class="field" style="max-width:220px"><label for="p-years">Total experience (years)</label><input id="p-years" type="number" min="0.1" max="50" step="0.1"></div>
+          <label>Work experience</label>
+          <div id="p-experience" style="margin-bottom:1rem"></div>
+        </div>
+
+        <label>Projects</label>
+        <div id="p-projects" style="margin-bottom:1rem"></div>
+
+        <div class="row" style="justify-content:flex-end"><button class="btn" type="submit">Save profile</button></div>
+      </form>
+    </section>
+
+    <!-- ================= DOCUMENTS ================= -->
+    <section data-section="documents" class="hidden">
+      <div class="card">
+        <h2>Work documents</h2>
+        <p class="muted small">Experience letters, offer letters, payslips, certificates, project documents. PDF, DOC/DOCX, JPG/PNG up to 10 MB.</p>
+        <form class="row" id="doc-form" style="align-items:flex-end">
+          <div style="flex:1;min-width:180px"><label for="doc-type">Document type</label><select id="doc-type"></select></div>
+          <div style="flex:2;min-width:220px"><label for="doc-file">File</label><input id="doc-file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.txt"></div>
+          <button class="btn" type="submit">Upload</button>
+        </form>
+      </div>
+      <div class="card"><div id="doc-list"></div></div>
+    </section>
+
+    <!-- ================= TEST ================= -->
+    <section data-section="test" class="hidden">
+      <div id="test-main"></div>
+      <div class="card"><h3>Test history</h3><div id="test-history"></div></div>
+    </section>
+
+    <!-- ================= INTERVIEWS ================= -->
+    <section data-section="interviews" class="hidden">
+      <div id="iv-main"></div>
+      <div class="card"><h3>My interviews &amp; ratings</h3><div id="iv-history"></div></div>
+      <div class="card"><h3>Payments</h3><div id="pay-history"></div></div>
+    </section>
+
+    <!-- ================= ACCOUNT ================= -->
+    <section data-section="account" class="hidden">
+      <div class="card">
+        <h2>Account</h2>
+        <dl class="kv" id="account-kv"></dl>
+      </div>
+      <form class="card" id="pw-form" novalidate style="max-width:520px">
+        <h2>Change password</h2>
+        <div class="field"><label>Current password</label><div class="input-wrap"><input id="pw-cur" type="password" autocomplete="current-password"><button type="button" class="toggle-pw">Show</button></div></div>
+        <div class="field"><label>New password</label><div class="input-wrap"><input id="pw-new" type="password" autocomplete="new-password"><button type="button" class="toggle-pw">Show</button></div><div class="hint">6+ characters, not a common password, and not containing your username.</div></div>
+        <div class="field"><label>Retype new password</label><input id="pw-new2" type="password" autocomplete="new-password"></div>
+        <button class="btn" type="submit">Save password</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- full-screen test runner -->
+<div class="overlay hidden" id="runner">
+  <div class="runner-bar">
+    <div><b id="runner-title">Qualifying test</b><div class="small muted" id="runner-progress"></div></div>
+    <div class="row"><span class="timer" id="runner-timer">--:--</span><button class="btn" id="runner-submit">Submit test</button></div>
+  </div>
+  <div class="runner" id="runner-body"></div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/user.js"></script>
+</body>
+</html>

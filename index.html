@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireReady – Sign in or join</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230a66c2%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EHR%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="auth-page">
+  <div class="logo">Hire<span>Ready</span></div>
+
+  <div class="card auth-card">
+    <div class="tabs" role="tablist">
+      <button type="button" data-tab="login" class="active">Sign in</button>
+      <button type="button" data-tab="join">Join now</button>
+    </div>
+
+    <!-- ============ SIGN IN ============ -->
+    <section id="tab-login">
+      <h1>Sign in</h1>
+      <p class="muted">Practice, qualify and get interviewed.</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-id">Username, email or phone</label>
+          <input id="login-id" type="text" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-pw">Password</label>
+          <div class="input-wrap">
+            <input id="login-pw" type="password" autocomplete="current-password" required>
+            <button type="button" class="toggle-pw">Show</button>
+          </div>
+        </div>
+        <p><a href="#" id="forgot-link">Forgot password?</a></p>
+        <button class="btn block" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <!-- ============ JOIN ============ -->
+    <section id="tab-join" class="hidden">
+      <h1>Join HireReady</h1>
+      <form id="join-step1" novalidate>
+        <div class="field">
+          <label for="join-id">Email or mobile number</label>
+          <input id="join-id" type="text" autocomplete="email" placeholder="you@example.com or 98XXXXXXXX" required>
+          <div class="hint">We'll send a 6-digit code to verify it.</div>
+        </div>
+        <button class="btn block" type="submit">Continue</button>
+      </form>
+
+      <form id="join-step2" class="hidden" novalidate>
+        <p class="muted small" id="join-sent-msg"></p>
+        <div id="join-dev-otp" class="dev-otp hidden"></div>
+        <div class="field">
+          <label for="join-otp">Verification code</label>
+          <input id="join-otp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+          <div class="hint"><a href="#" id="join-resend">Resend code</a> · <a href="#" id="join-change">Change email/phone</a></div>
+        </div>
+        <div class="field">
+          <label for="join-username">Create a username</label>
+          <input id="join-username" type="text" autocomplete="username" required>
+          <div class="hint" id="username-hint">3–30 characters; start with a letter; letters, numbers, _ and - only.</div>
+        </div>
+        <div class="field">
+          <label for="join-pw">Password (6+ characters)</label>
+          <div class="input-wrap">
+            <input id="join-pw" type="password" autocomplete="new-password" required>
+            <button type="button" class="toggle-pw">Show</button>
+          </div>
+          <ul class="rules" id="join-rules">
+            <li data-rule="len">6 or more characters</li>
+            <li data-rule="user">Doesn't contain your username</li>
+            <li data-rule="common">Not a commonly used password</li>
+          </ul>
+        </div>
+        <p class="small muted">By clicking Agree &amp; Join, you agree to the HireReady User Agreement and Privacy Policy.</p>
+        <button class="btn block" type="submit">Agree &amp; Join</button>
+      </form>
+    </section>
+
+    <!-- ============ FORGOT PASSWORD ============ -->
+    <section id="tab-forgot" class="hidden">
+      <h1>Forgot password</h1>
+      <form id="forgot-step1" novalidate>
+        <div class="field">
+          <label for="forgot-id">Email or phone</label>
+          <input id="forgot-id" type="text" required>
+          <div class="hint">We'll send a verification code to this email or phone number if it matches an existing account.</div>
+        </div>
+        <button class="btn block" type="submit">Next</button>
+        <p class="row" style="justify-content:center;margin-top:1rem"><a href="#" class="back-login">Back</a></p>
+      </form>
+      <form id="forgot-step2" class="hidden" novalidate>
+        <p class="muted small" id="forgot-sent-msg"></p>
+        <div id="forgot-dev-otp" class="dev-otp hidden"></div>
+        <div class="field">
+          <label for="forgot-otp">Enter the 6-digit code</label>
+          <input id="forgot-otp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+          <div class="hint"><a href="#" id="forgot-resend">Resend code</a></div>
+        </div>
+        <div class="field">
+          <label for="forgot-pw">New password</label>
+          <div class="input-wrap">
+            <input id="forgot-pw" type="password" autocomplete="new-password" required>
+            <button type="button" class="toggle-pw">Show</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="forgot-pw2">Retype new password</label>
+          <input id="forgot-pw2" type="password" autocomplete="new-password" required>
+          <div class="hint">Changing your password signs you out of all devices.</div>
+        </div>
+        <button class="btn block" type="submit">Submit</button>
+        <p class="row" style="justify-content:center;margin-top:1rem"><a href="#" class="back-login">Back to sign in</a></p>
+      </form>
+    </section>
+  </div>
+  <p class="small muted">Admin? Sign in with your admin username – you'll be taken to the admin console.</p>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

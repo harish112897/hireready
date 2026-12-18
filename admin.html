@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireReady – Admin console</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230a66c2%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EHR%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="row"><div class="logo" style="font-size:1.35rem">Hire<span>Ready</span></div><span class="badge info">Admin</span></div>
+  <div class="row"><span class="muted small" id="who"></span><button class="btn ghost sm" id="logout">Sign out</button></div>
+</header>
+
+<div class="shell">
+  <nav class="sidenav" id="nav">
+    <button data-view="overview" class="active">📊 Overview</button>
+    <button data-view="interviews">🎤 Interviews</button>
+    <button data-view="slots">📅 Interview slots</button>
+    <button data-view="candidates">👥 Candidates</button>
+    <button data-view="payments">💳 Payments</button>
+  </nav>
+
+  <main>
+    <section data-section="overview">
+      <div class="grid-4" id="stats"></div>
+      <div class="card"><div class="row spread"><h2>Needs action: send interview details</h2><button class="btn secondary sm" data-go="interviews">All interviews</button></div><div id="pending-mail"></div></div>
+    </section>
+
+    <section data-section="interviews" class="hidden">
+      <div class="card">
+        <div class="row spread">
+          <h2>Interviews</h2>
+          <select id="iv-filter" style="max-width:220px">
+            <option value="">All statuses</option>
+            <option value="booked">Booked – details not sent</option>
+            <option value="details_sent">Details sent</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div id="iv-table"></div>
+      </div>
+    </section>
+
+    <section data-section="slots" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Slot calendar</h2>
+          <p class="muted small">Dates with slots are highlighted. Select a date to see or add slots.</p>
+          <div id="slot-cal"></div>
+        </div>
+        <form class="card" id="slot-form" novalidate>
+          <h2>Add interview slots</h2>
+          <div class="grid-2">
+            <div class="field"><label for="s-date">Date</label><input id="s-date" type="date"></div>
+            <div class="field"><label for="s-time">First slot starts</label><input id="s-time" type="time" value="10:00"></div>
+            <div class="field"><label for="s-dur">Duration (min)</label><input id="s-dur" type="number" value="45" min="15" max="240"></div>
+            <div class="field"><label for="s-count">Number of slots</label><input id="s-count" type="number" value="4" min="1" max="24"></div>
+            <div class="field"><label for="s-gap">Break between slots (min)</label><input id="s-gap" type="number" value="15" min="0" max="240"></div>
+          </div>
+          <div class="field"><label for="s-name">Interviewer name *</label><input id="s-name" type="text"></div>
+          <div class="field"><label for="s-email">Interviewer email</label><input id="s-email" type="email"></div>
+          <div class="field"><label for="s-link">Meeting link (Google Meet / Zoom / Teams)</label><input id="s-link" type="url" placeholder="https://meet.google.com/..."></div>
+          <button class="btn" type="submit">Create slots</button>
+        </form>
+      </div>
+      <div class="card"><h3 id="slot-day-title">Slots</h3><div id="slot-list"></div></div>
+    </section>
+
+    <section data-section="candidates" class="hidden">
+      <div class="card">
+        <div class="row spread"><h2>Candidates</h2><input id="cand-search" type="text" placeholder="Search name, username, email, role…" style="max-width:320px"></div>
+        <div id="cand-table"></div>
+      </div>
+    </section>
+
+    <section data-section="payments" class="hidden">
+      <div class="card"><h2>Payments</h2><div id="pay-table"></div></div>
+    </section>
+  </main>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
